@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulso Creativo - Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-orange: #ff5722;
+            --primary-teal: #00bfa5;
+            --primary-yellow: #ffc107;
+            --dark-bg: #111111;
+            --light-bg: #f5f5f5;
+        }
+
+        /* CAMBIO 1: Desplazamiento suave para los botones del menú */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; color: #333; display: flex; align-items: center; gap: 10px; text-decoration: none;}
+        .logo span { color: var(--primary-teal); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { text-decoration: none; color: #333; font-weight: 600; }
+        nav a:hover { color: var(--primary-orange); }
+        .icons { display: flex; gap: 20px; align-items: center; font-size: 1.2rem; cursor: pointer; }
+        .cart-icon { position: relative; }
+        #cart-count {
+            position: absolute;
+            top: -8px; right: -10px;
+            background: var(--primary-orange);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        .hero {
+            background-image: url('meb2hmmeb2hmmeb2.png'); 
+            
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: overlay; 
+            
+            color: white;
+            padding: 100px 5%; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.1rem; margin-bottom: 30px; color: #ccc; }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-yellow { background: var(--primary-yellow); color: #000; }
+        .btn-yellow:hover { background: #e0a800; }
+        .btn-white { background: white; color: #000; margin-left: 10px; }
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+            background: var(--light-bg);
+        }
+        .category-card {
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        .cat-1 { background: var(--primary-teal); }
+        .cat-2 { background: var(--primary-orange); }
+        .cat-3 { background: var(--primary-teal); }
+        .cat-4 { background: var(--primary-yellow); color: #333; }
+        .category-card h3 { margin: 15px 0; font-size: 1.2rem; }
+        .category-card p { font-size: 0.9rem; margin-bottom: 15px; }
+        .btn-small { background: white; color: #333; padding: 8px 15px; border-radius: 15px; text-decoration: none; font-size: 0.9rem; font-weight: bold; }
+        .products-section {
+            padding: 40px 5%;
+            text-align: center;
+        }
+        .products-section h2 { margin-bottom: 30px; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .product-card img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; }
+        .product-card h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .product-card p { color: #666; margin-bottom: 15px; font-weight: bold;}
+        .btn-add {
+            background: #111; color: white; border: none; padding: 10px 15px;
+            width: 100%; border-radius: 5px; cursor: pointer; font-weight: 600;
+        }
+        .btn-add:hover { background: var(--primary-orange); }
+
+        /* CAMBIO 2: Estilos para el Footer */
+        footer {
+            background: #111; color: white; text-align: center; padding: 30px 5%; margin-top: 40px;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0; right: -400px;
+            width: 350px; height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 20px; }
+        .close-cart { cursor: pointer; font-size: 1.5rem; }
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .cart-total { font-size: 1.2rem; font-weight: bold; margin: 20px 0; text-align: right; }
+        .btn-whatsapp { background: #25D366; color: white; padding: 15px; text-align: center; border-radius: 5px; text-decoration: none; font-weight: bold; display: block; }
+        .btn-whatsapp:hover { background: #128C7E; }
+
+    </style>
+</head>
+<body id="inicio"> <header>
+        <a href="#inicio" class="logo"><i class="fa-solid fa-rocket" style="color:var(--primary-teal);"></i> IMPULSO<span>CREATIVO</span></a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#categorias">Servicios</a></li>
+                <li><a href="#productos">Catálogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="icons">
+            <i class="fa-solid fa-search" onclick="alert('Aquí se abriría la búsqueda.')"></i>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <i class="fa-regular fa-user" onclick="alert('Aquí va la pantalla de Login.')"></i> Login
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>PERSONALIZA TU MUNDO <br> CON ESTILO ÚNICO</h1>
+        <p>Tazas, Playeras, Sudaderas, Impresión DTF y UV de <br> alta calidad para tu negocio y eventos.</p>
+        <button class="btn btn-yellow" onclick="alert('Abriendo diseñador 3D...')">CREA TU DISEÑO</button>
+        <a href="#productos" class="btn btn-white">VER CATÁLOGO</a> </section>
+
+    <section class="categories" id="categorias">
+        <div class="category-card cat-1">
+            <i class="fa-solid fa-mug-hot fa-2x"></i>
+            <h3>SUBLIMACIÓN</h3>
+            <p>Tazas y Playeras Coloridas.</p>
+            <a href="#productos" class="btn-small">Saber Más</a>
+        </div>
+        <div class="category-card cat-2">
+            <i class="fa-solid fa-shirt fa-2x"></i>
+            <h3>IMPRESIÓN DTF</h3>
+            <p>Textiles Duraderos.</p>
+            <a href="#productos" class="btn-small">Saber Más</a>
+        </div>
+        <div class="category-card cat-3">
+            <i class="fa-solid fa-bottle-water fa-2x"></i>
+            <h3>UV DTF & RÍGIDOS</h3>
+            <p>Personalización Premium.</p>
+            <a href="#productos" class="btn-small">Saber Más</a>
+        </div>
+        <div class="category-card cat-4">
+            <i class="fa-solid fa-vest fa-2x"></i>
+            <h3>SUDADERAS & PLAYERAS</h3>
+            <p>Ropa de Alta Calidad.</p>
+            <a href="#productos" class="btn-small">Saber Más</a>
+        </div>
+    </section>
+
+    <section class="products-section" id="productos">
+        <h2>Productos Destacados</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="imgi_299_Fridanombre1.png" alt="Taza">
+                <h4>Taza Creativa</h4>
+                <p>$150 MXN</p>
+                <button class="btn-add" onclick="addToCart('Taza Creativa', 150)">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="imgi_165_Playera-Manga-Larga-Dama-scaled.jpg" alt="Playera">
+                <h4>Playera Urban</h4>
+                <p>$250 MXN</p>
+                <button class="btn-add" onclick="addToCart('Playera Urban', 250)">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="imgi_197_crew-neck-sweatshirt-mockup-over-a-wooden-table-a10278.png" alt="Sudadera">
+                <h4>Sudadera Logo</h4>
+                <p>$450 MXN</p>
+                <button class="btn-add" onclick="addToCart('Sudadera Logo', 450)">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="imgi_158_Dalia15Termopersonalizadodespedida.png" alt="Botella">
+                <h4>Botella Acero</h4>
+                <p>$300 MXN</p>
+                <button class="btn-add" onclick="addToCart('Botella Acero', 300)">Añadir al Carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h3>Impulso Creativo</h3>
+        <p>Puebla, México</p>
+        <p>Email: contacto@impulsocreativo.mx | Tel: +52 222 123 4567</p>
+    </footer>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items">
+            </div>
+        <div class="cart-total">
+            Total: $<span id="cart-total-price">0</span> MXN
+        </div>
+        <a href="#" class="btn-whatsapp" id="whatsapp-btn" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+        </a>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "522221234567"; 
+
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            updateCartUI();
+
+            document.getElementById('cart-sidebar').classList.add('open');
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+
+            cartItemsContainer.innerHTML = ''; // Limpiar lista
+            let total = 0;
+            let count = 0;
+            let whatsappMessage = "¡Hola! Me interesa cotizar los siguientes artículos desde su página web:%0A%0A";
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                
+                // Construir mensaje de WhatsApp
+                whatsappMessage += `- ${item.quantity}x ${item.name} ($${item.price} c/u)%0A`;
+
+                // Inyectar HTML al carrito
+                cartItemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>$${item.price} x ${item.quantity}</small>
+                        </div>
+                        <div>$${item.price * item.quantity}</div>
+                    </div>
+                `;
+            });
+
+            whatsappMessage += `%0A*Total aproximado: $${total} MXN*`;
+
+            cartCount.innerText = count;
+            cartTotalPrice.innerText = total;
+            
+            // Actualizar enlace de WhatsApp
+            if(cart.length > 0) {
+                whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+                whatsappBtn.style.pointerEvents = 'auto';
+                whatsappBtn.style.opacity = '1';
+            } else {
+                whatsappBtn.href = "#";
+                whatsappBtn.style.pointerEvents = 'none';
+                whatsappBtn.style.opacity = '0.5';
+                cartItemsContainer.innerHTML = '<p style="text-align:center; margin-top:20px;">Tu carrito está vacío</p>';
+            }
+        }
+
+        // Inicializar vista del carrito vacía
+        updateCartUI();
+    </script>
+</body>
+</html>
